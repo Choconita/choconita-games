@@ -1,0 +1,1324 @@
+@font-face {
+  font-family: "FusionPixel";
+  src: url("assets/Fonts/FusionPixel12pxProportional.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --homepage-intro-duration: 2s;
+  --icon-stagger: 0.2s;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  background: black;
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+}
+
+/* ===============================
+   Background
+   =============================== */
+
+.background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  object-fit: cover;
+
+  z-index: 0;
+}
+
+.background-overlay {
+  position: fixed;
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.12);
+
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===============================
+   Homepage
+   =============================== */
+
+.home-page {
+  position: relative;
+  z-index: 1;
+
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 80px;
+}
+
+.game-column {
+  width: 336px;
+  height: 720px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+
+  flex: 0 0 auto;
+}
+
+.game-card {
+  position: relative;
+
+  width: 336px;
+  height: 240px;
+
+  flex: 0 0 auto;
+
+  opacity: 0;
+  transform: translateY(-120vh);
+
+  animation-name: cartridgeDealIn;
+  animation-duration: 1.2s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: forwards;
+
+  display: block;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.left-games .game-card:nth-child(1) {
+  animation-delay: 1.2s;
+}
+
+.left-games .game-card:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.right-games .game-card:nth-child(1) {
+  animation-delay: 1.2s;
+}
+
+.right-games .game-card:nth-child(2) {
+  animation-delay: 1s;
+}
+
+@keyframes cartridgeDealIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-120vh);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-card-float {
+  position: relative;
+
+  width: 336px;
+  height: 240px;
+
+  transform: translateY(0);
+  will-change: transform;
+}
+
+.game-card-inner {
+  position: relative;
+
+  width: 336px;
+  height: 240px;
+
+  transition: transform 0.18s ease-out;
+  transform-origin: center center;
+}
+
+.left-games .game-card-inner,
+.right-games .game-card-inner {
+  transform: scale(1);
+}
+
+.left-games .game-card:hover .game-card-inner,
+.right-games .game-card:hover .game-card-inner {
+  transform: scale(1.1);
+}
+
+.game-card:hover {
+  z-index: 10;
+}
+
+.game-card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 336px;
+  height: 240px;
+
+  display: block;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.game-card-bg-default {
+  opacity: 1;
+}
+
+.game-card-bg-hover {
+  opacity: 0;
+}
+
+.game-card:hover .game-card-bg-default {
+  opacity: 0;
+}
+
+.game-card:hover .game-card-bg-hover {
+  opacity: 1;
+}
+
+.game-cover-image {
+  position: absolute;
+
+  width: 240px;
+  height: 135px;
+
+  right: 48px;
+  bottom: 48px;
+
+  display: block;
+
+  object-fit: fill;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.console-wrapper {
+  position: relative;
+
+  width: 720px;
+  height: 720px;
+
+  flex: 0 0 auto;
+
+  transform: translate(var(--move-x, 0px), var(--move-y, 0px));
+  transition: transform 0.12s ease-out;
+  will-change: transform;
+}
+
+.homepage-pic {
+  width: 720px;
+  height: 720px;
+
+  display: block;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ===============================
+   Icons
+   =============================== */
+
+.homepage-icon-button {
+  position: relative;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  display: block;
+
+  cursor: pointer;
+  text-decoration: none;
+
+  transform: translateY(0);
+  transition: transform 0.16s ease-out;
+}
+
+.homepage-icon-button:hover {
+  transform: translateY(-8px);
+}
+
+.homepage-icon-image {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.language-icon-button,
+.homepage-social-icons .social-icon-button {
+  opacity: 0;
+  animation-name: homepageIconAppear;
+  animation-duration: 0.24s;
+  animation-timing-function: ease-out;
+  animation-fill-mode: forwards;
+}
+
+@keyframes homepageIconAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.language-icon-button {
+  position: absolute;
+
+  top: 80px;
+  left: 80px;
+
+  width: 54px;
+  height: 54px;
+
+  z-index: 20;
+
+  animation-delay: var(--homepage-intro-duration);
+}
+
+.homepage-social-icons {
+  position: absolute;
+
+  top: 80px;
+  right: 80px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  z-index: 20;
+}
+
+.social-icon-button {
+  width: 48px;
+  height: 48px;
+}
+
+.homepage-social-icons .social-icon-button:nth-child(1) {
+  animation-delay: calc(var(--homepage-intro-duration) + 0.2s);
+}
+
+.homepage-social-icons .social-icon-button:nth-child(2) {
+  animation-delay: calc(var(--homepage-intro-duration) + 0.4s);
+}
+
+.homepage-social-icons .social-icon-button:nth-child(3) {
+  animation-delay: calc(var(--homepage-intro-duration) + 0.6s);
+}
+
+.homepage-social-icons .social-icon-button:nth-child(4) {
+  animation-delay: calc(var(--homepage-intro-duration) + 0.8s);
+}
+
+.homepage-social-icons .social-icon-button:nth-child(5) {
+  animation-delay: calc(var(--homepage-intro-duration) + 1s);
+}
+
+/* ===============================
+   Homepage Buttons
+   =============================== */
+
+.pixel-button {
+  position: absolute;
+
+  margin: 0;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-button:focus,
+.homepage-icon-button:focus {
+  outline: none;
+}
+
+.pixel-button:focus-visible,
+.homepage-icon-button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+
+.moregames-button {
+  width: 240px;
+  height: 150px;
+
+  right: 432px;
+  bottom: 96px;
+}
+
+.about-button {
+  width: 150px;
+  height: 150px;
+
+  right: 96px;
+  bottom: 96px;
+}
+
+.pixel-button img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: fill;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ===============================
+   Shared Sub Page Layout
+   =============================== */
+
+.single-page {
+  position: relative;
+  z-index: 2;
+
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.singlepage-wrapper {
+  position: relative;
+
+  width: 960px;
+  height: 720px;
+
+  flex: 0 0 auto;
+}
+
+.singlepage-bg,
+.singlepage-line {
+  width: 960px;
+  height: 720px;
+
+  display: block;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.singlepage-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  z-index: 1;
+}
+
+/* ===============================
+   Shared Sub Page Logo
+   =============================== */
+
+.back-logo {
+  position: absolute;
+
+  top: 48px;
+  left: 50%;
+
+  width: 132px;
+  height: 36px;
+
+  transform: translateX(-50%);
+
+  display: block;
+
+  cursor: pointer;
+
+  z-index: 30;
+}
+
+.back-logo-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.back-logo-default {
+  opacity: 1;
+}
+
+.back-logo-hover {
+  opacity: 0;
+}
+
+.back-logo:hover .back-logo-default {
+  opacity: 0;
+}
+
+.back-logo:hover .back-logo-hover {
+  opacity: 1;
+}
+
+/* ===============================
+   Shared Sub Page Icons
+   =============================== */
+
+.subpage-language-icon {
+  position: absolute;
+
+  top: 39px;
+  left: 48px;
+
+  width: 54px;
+  height: 54px;
+
+  z-index: 30;
+
+  opacity: 1;
+  animation: none;
+}
+
+.subpage-social-icons {
+  position: absolute;
+
+  top: 42px;
+  right: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  z-index: 30;
+}
+
+.subpage-social-icons .social-icon-button {
+  opacity: 1;
+  animation: none;
+}
+
+/* ===============================
+   Shared Project Detail Layout
+   =============================== */
+
+.project-video-frame {
+  position: absolute;
+
+  left: 48px;
+  top: 114px;
+
+  width: 560px;
+  height: 315px;
+
+  background: black;
+  overflow: hidden;
+}
+
+.project-video {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  background: black;
+  object-fit: cover;
+}
+
+.project-image {
+  position: absolute;
+
+  width: 272px;
+  height: 153px;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center center;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.project-image-left {
+  left: 48px;
+  top: 459px;
+}
+
+.project-image-middle {
+  left: 336px;
+  top: 459px;
+}
+
+.project-image-right {
+  position: absolute;
+
+  left: 640px;
+  top: 114px;
+
+  width: 272px;
+  height: 153px;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center center;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.project-text {
+  position: absolute;
+
+  left: 640px;
+  top: 283px;
+
+  width: 272px;
+
+  color: #000000;
+}
+
+.project-title {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+
+  color: #000000;
+
+  margin: 0 0 16px 0;
+
+  font-weight: 400;
+}
+
+.project-subtitle {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+
+  color: #5f574f;
+
+  margin: 0 0 16px 0;
+
+  font-weight: 400;
+}
+
+.project-description,
+.project-footer {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+
+  color: #000000;
+
+  font-weight: 400;
+}
+
+.project-description {
+  margin-bottom: 16px;
+}
+
+/* 中文 Project 页面文字单独行距 */
+html[lang="zh-CN"] .project-subtitle,
+html[lang="zh-CN"] .project-description,
+html[lang="zh-CN"] .project-footer {
+  line-height: 20px;
+}
+
+/* ===============================
+   Shared Project Play / Download Link Buttons
+   =============================== */
+
+.project-play-itch-button,
+.project-download-button {
+  position: absolute;
+
+  top: 580px;
+
+  width: 128px;
+  height: 32px;
+
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+
+  z-index: 30;
+}
+
+.project-play-itch-button {
+  left: 640px;
+}
+
+.project-download-button {
+  left: 784px;
+}
+
+.project-play-itch-button img,
+.project-download-button img {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: fill;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.project-play-itch-default,
+.project-download-default {
+  opacity: 1;
+}
+
+.project-play-itch-hover,
+.project-download-hover {
+  opacity: 0;
+}
+
+.project-play-itch-button:hover .project-play-itch-default,
+.project-download-button:hover .project-download-default {
+  opacity: 0;
+}
+
+.project-play-itch-button:hover .project-play-itch-hover,
+.project-download-button:hover .project-download-hover {
+  opacity: 1;
+}
+
+/* ===============================
+   About Page
+   =============================== */
+
+.about-content {
+  position: absolute;
+
+  left: 48px;
+  top: 144px;
+
+  width: 402px;
+
+  z-index: 2;
+
+  color: #000000;
+}
+
+.about-choconita-section {
+  width: 402px;
+}
+
+.about-developer-section {
+  position: absolute;
+
+  left: 0;
+  top: 160px;
+
+  width: 402px;
+
+  margin-top: 0;
+}
+
+.about-section-title,
+.about-contact-title {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+
+  color: #000000;
+
+  margin: 0 0 16px 0;
+
+  font-weight: 400;
+}
+
+.about-section-body,
+.about-favorite-games-title,
+.about-favorite-games-list {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+
+  color: #000000;
+
+  font-weight: 400;
+
+  margin: 0;
+}
+
+/* 中文 About 页面文字单独行距 */
+html[lang="zh-CN"] .about-section-body,
+html[lang="zh-CN"] .about-favorite-games-title,
+html[lang="zh-CN"] .about-favorite-games-list {
+  line-height: 20px;
+}
+
+.about-developer-layout {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 16px;
+}
+
+.about-developer-left {
+  width: 120px;
+
+  flex: 0 0 auto;
+}
+
+.about-developer-right {
+  width: 266px;
+
+  flex: 0 0 auto;
+}
+
+.about-avatar-button {
+  position: relative;
+
+  width: 120px;
+  height: 144px;
+
+  display: block;
+
+  cursor: pointer;
+}
+
+.about-avatar-img {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: fill;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.about-avatar-default {
+  opacity: 1;
+}
+
+.about-avatar-hover {
+  opacity: 0;
+}
+
+.about-avatar-button:hover .about-avatar-default {
+  opacity: 0;
+}
+
+.about-avatar-button:hover .about-avatar-hover {
+  opacity: 1;
+}
+
+.about-name {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+
+  color: #000000;
+
+  margin: 16px 0 16px 0;
+
+  font-weight: 400;
+}
+
+.about-role {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+
+  color: #5f574f;
+
+  margin: 0;
+
+  font-weight: 400;
+}
+
+.about-favorite-games {
+  margin-top: 16px;
+}
+
+.about-favorite-games-list {
+  margin-top: 16px;
+}
+
+.about-contact-title {
+  position: absolute;
+
+  left: 510px;
+  top: 144px;
+
+  width: 402px;
+
+  z-index: 2;
+}
+
+.about-contact-panel {
+  position: absolute;
+
+  left: 510px;
+  top: 176px;
+
+  width: 402px;
+
+  transform: none;
+
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  color: #000000;
+}
+
+.about-contact-row {
+  display: grid;
+  grid-template-columns: 48px 64px 1fr 32px;
+  column-gap: 16px;
+  align-items: center;
+
+  width: 100%;
+}
+
+.about-contact-row-small-gap {
+  margin-top: 32px;
+}
+
+.about-contact-row-large-gap {
+  margin-top: 32px;
+}
+
+.about-contact-icon,
+.about-contact-icon-placeholder {
+  width: 48px;
+  height: 48px;
+
+  display: block;
+}
+
+.about-contact-icon {
+  object-fit: contain;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.about-contact-label,
+.about-contact-text {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+
+  color: #000000;
+
+  font-weight: 400;
+}
+
+.about-contact-copy-button {
+  margin: 0;
+  padding: 0;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  background: transparent;
+
+  display: block;
+
+  cursor: pointer;
+
+  transform: translateY(0);
+  transition: transform 0.12s ease-out;
+}
+
+.about-contact-copy-button:hover {
+  transform: translateY(-4px);
+}
+
+.about-contact-copy-button:focus {
+  outline: none;
+}
+
+.about-contact-copy-button:focus-visible {
+  outline: 2px solid #000000;
+  outline-offset: 4px;
+}
+
+.about-contact-copy-button img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.about-contact-copy-button.copied {
+  transform: translateY(-4px) scale(0.92);
+}
+
+/* ===============================
+   More Games Page
+   =============================== */
+
+.moregames-content {
+  position: absolute;
+
+  left: 48px;
+  top: 144px;
+
+  width: 864px;
+
+  z-index: 2;
+
+  color: #000000;
+}
+
+.moregames-section-title {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+
+  color: #000000;
+
+  margin: 0 0 16px 0;
+
+  font-weight: 400;
+}
+
+.moregames-game-entry {
+  display: grid;
+  grid-template-columns: 402px 402px;
+  column-gap: 60px;
+
+  width: 864px;
+}
+
+.moregames-game-left,
+.moregames-game-right {
+  position: relative;
+
+  width: 402px;
+  min-height: 440px;
+}
+
+.moregames-game-image {
+  width: 272px;
+  height: 153px;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center center;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+
+  margin: 0 0 16px 0;
+}
+
+.moregames-game-title {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 16px;
+  line-height: 16px;
+
+  color: #000000;
+
+  margin: 0 0 16px 0;
+
+  font-weight: 400;
+}
+
+.moregames-game-subtitle {
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+
+  color: #5f574f;
+
+  margin: 0 0 16px 0;
+
+  font-weight: 400;
+}
+
+.moregames-game-description {
+  width: 402px;
+
+  font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+
+  color: #000000;
+
+  margin: 0;
+
+  font-weight: 400;
+}
+
+.moregames-play-itch-button {
+  position: absolute;
+
+  left: 0;
+  top: 360px;
+
+  width: 128px;
+  height: 32px;
+
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+
+  z-index: 30;
+}
+
+.moregames-play-itch-button img {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  display: block;
+  object-fit: fill;
+
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.moregames-play-itch-default {
+  opacity: 1;
+}
+
+.moregames-play-itch-hover {
+  opacity: 0;
+}
+
+.moregames-play-itch-button:hover .moregames-play-itch-default {
+  opacity: 0;
+}
+
+.moregames-play-itch-button:hover .moregames-play-itch-hover {
+  opacity: 1;
+}
+
+/* 中文 More Games 页面文字单独行距 */
+html[lang="zh-CN"] .moregames-game-subtitle,
+html[lang="zh-CN"] .moregames-game-description {
+  line-height: 20px;
+}
+
+/* ===============================
+   Mobile Notice
+   =============================== */
+
+.mobile-desktop-notice {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #FFF1E8;
+  }
+
+  body {
+    position: relative;
+  }
+
+  body > *:not(.mobile-desktop-notice) {
+    display: none !important;
+  }
+
+  .mobile-desktop-notice {
+    position: fixed;
+    inset: 0;
+
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+
+    background: #FFF1E8;
+
+    z-index: 9999;
+  }
+
+  .mobile-desktop-notice-inner {
+    width: calc(100% - 48px);
+    max-width: 420px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+  }
+
+  .mobile-desktop-notice-text {
+    font-family: "FusionPixel", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    font-size: 12px;
+    line-height: 20px;
+
+    color: #000000;
+
+    margin-bottom: 24px;
+  }
+
+  .mobile-desktop-notice-logo {
+    width: 132px;
+    height: 36px;
+
+    display: block;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+
+    user-select: none;
+    pointer-events: none;
+
+    margin-bottom: 24px;
+  }
+
+  .mobile-desktop-notice-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+  }
+
+  .mobile-desktop-notice-social-link {
+    width: 40px;
+    height: 40px;
+
+    display: block;
+
+    text-decoration: none;
+  }
+
+  .mobile-desktop-notice-social-link img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: contain;
+
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+}
